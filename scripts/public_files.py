@@ -10,7 +10,6 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_FILES = ("SKILL.md", "references/tools.md", "references/ppc-checks.md", "LICENSE")
 README_TEMPLATE = "templates/plugin-README.md"
-CURSOR_README_TEMPLATE = "templates/cursor-README.md"
 LOGO = "assets/logo.svg"
 SCHEMA_BASE = "https://agent-plugins.org/schemas/1.0.0"
 CLIENTS = {
@@ -210,22 +209,15 @@ def listing_description(metadata, client):
 
 
 def render_readme(root, metadata, client):
-    template_path = CURSOR_README_TEMPLATE if client == "cursor" else README_TEMPLATE
-    template = Template((Path(root) / template_path).read_text())
+    template = Template((Path(root) / README_TEMPLATE).read_text())
     listing = metadata["config"]["listing"]
     copy = listing["clients"][client]
     text = template.substitute(
         display_name=metadata["config"]["displayName"],
+        headline=copy["headline"],
         opening=copy["opening"],
         body=copy.get("body", listing["body"]),
         prompts="\n".join(f'- "{prompt}"' for prompt in listing["defaultPrompt"]),
-        repository=metadata["repository"],
-        install=install_steps(metadata, client),
-        headline=copy["headline"],
-        mcp_url=metadata["config"]["mcpUrl"],
-        support_url=listing["supportURL"],
-        privacy_url=listing["privacyPolicyURL"],
-        terms_url=listing["termsOfServiceURL"],
     )
     return text.rstrip("\n") + "\n"
 
@@ -353,7 +345,6 @@ def public_files(name):
         LOGO,
         "package.json",
         README_TEMPLATE,
-        CURSOR_README_TEMPLATE,
         "scripts/build.py",
         "scripts/export.py",
         "scripts/public_files.py",

@@ -1,15 +1,27 @@
+![AdeptAds](assets/logo.svg)
+
 # AdeptAds Google Ads
 
-Build and grow Google Ads campaigns from your website, right in Cursor.
+**Build and grow Google Ads campaigns from your website, right in Cursor.**
 
 Give Cursor your website, audience, and daily budget. AdeptAds researches keywords, organizes ad groups, and writes ads for Search, Display, or Performance Max campaigns in your Google Ads account.
 
 Already running ads? Ask Cursor which campaigns drove conversions in the last 30 days, then expand one with new keywords, ad groups, or locations.
 
-Free to install. Running a workflow requires an AdeptAds account with trial or paid credits and a connected Google Ads account. Google bills ad spend separately.
+The plugin is free. Running a workflow requires an AdeptAds account with trial or paid credits and a connected Google Ads account. Google bills ad spend separately.
 
-## Connect
+### Try it
 
-Install the plugin in Cursor. Sign in to AdeptAds when prompted, connect Google Ads, and choose the account you want to use.
+- "Build a Search campaign for my website. Help me choose the audience and budget."
+- "Find useful keywords to add to this campaign. Show me the scope before making changes."
+- "Show my campaign results for the last 30 days and suggest what to do next."
 
-[Support](https://www.adeptads.ai/#about-contact) · [Privacy](https://www.adeptads.ai/privacy-policy) · [Terms](https://www.adeptads.ai/terms-of-service)
+### Your data and control
+
+This plugin connects your agent to AdeptAds. Sign in through the OAuth prompt, connect Google Ads and choose the account you want to use. Keep credentials out of chat.
+
+Your agent sends AdeptAds your request and the account and campaign details needed to carry it out.
+
+AdeptAds emails the account owner about agent-triggered starts, bidding strategy changes, removed limits, large spend-related increases, and changes it could not verify. Alerts do not replace your approval.
+
+The MIT license covers this plugin. The hosted AdeptAds service remains subject to its own terms and billing.
