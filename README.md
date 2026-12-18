@@ -129,7 +129,9 @@ python3 scripts/build.py
 python3 scripts/validate.py
 ```
 
-Generated skill copies must not be edited independently. ZIPs and their SHA-256 inventory are written to `dist/`; the builder does not upload, submit, or deploy anything.
+Generated skill copies must not be edited independently. The builder writes ZIPs and their SHA-256 inventory to `dist/` without uploading, submitting, or deploying anything.
+
+For the [OpenAI plugin directory](https://developers.openai.com/plugins/deploy/submission), upload `adeptads-google-ads-openai-<version>.zip`. It adds the required OAuth endpoints, resource, scopes and CIMD client mode to the Codex package. The portable Codex ZIP keeps standard MCP discovery.
 
 Bump the version for every published change so installed clients receive the update. The builder removes its own older versioned ZIPs before rebuilding.
 

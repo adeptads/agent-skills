@@ -5,7 +5,7 @@ import os
 import re
 from pathlib import Path
 from string import Template
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_FILES = ("SKILL.md", "references/tools.md", "references/ppc-checks.md", "LICENSE")
@@ -31,7 +31,7 @@ CLIENTS = {
         "catalog": ".cursor-plugin/marketplace.json",
     },
 }
-ARCHIVE_KINDS = (*CLIENTS, "skill")
+ARCHIVE_KINDS = (*CLIENTS, "skill", "openai")
 LOCAL_DIRECTORIES = {".git", ".ruff_cache", "__pycache__", ".venv", ".idea", ".vscode"}
 LOCAL_FILES = {".DS_Store"}
 FRONTMATTER_KEYS = {"name", "description", "license", "compatibility", "allowed-tools"}
@@ -74,6 +74,37 @@ def plugin_files(name, client):
         LOGO,
         *(f"skills/{name}/{p}" for p in SKILL_FILES),
     )
+
+
+def archive_contents(root: Path, name: str, kind: str) -> dict[str, bytes]:
+    if kind == "skill":
+        return {
+            f"{name}/{path}": (root / "skills" / name / path).read_bytes()
+            for path in SKILL_FILES
+        }
+    client = "codex" if kind == "openai" else kind
+    plugin = root / plugin_dir(name, client)
+    files = {path: (plugin / path).read_bytes() for path in plugin_files(name, client)}
+    if kind == "openai":
+        # OpenAI requires per-server extensions that the portable MCP schema excludes.
+        path = CLIENTS[client]["mcp"]
+        connection = json.loads(files[path])
+        server = connection["mcpServers"]["adeptads"]
+        oauth = urljoin(server["url"], "/api/v1/agent-oauth")
+        server["extensions"] = {
+            "com.openai": {
+                "auth": {
+                    "type": "oauth",
+                    "authorizationUrl": f"{oauth}/authorize",
+                    "tokenUrl": f"{oauth}/token",
+                    "client": {"mode": "cimd"},
+                    "resource": server["url"],
+                    "defaultScopes": ["ads:read", "ads:write"],
+                }
+            }
+        }
+        files[path] = (json.dumps(connection, indent=2) + "\n").encode()
+    return files
 
 
 def expected_json(metadata, client):

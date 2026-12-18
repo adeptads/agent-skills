@@ -10,11 +10,11 @@ from public_files import (
     LOGO,
     ROOT,
     SKILL_FILES,
+    archive_contents,
     archive_name,
     expected_json,
     install_steps,
     plugin_dir,
-    plugin_files,
     render_readme,
     validate_public_tree,
     validate_skill_frontmatter,
@@ -30,17 +30,16 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def validate_archive(path, source, expected):
-    expected = set(expected)
+def validate_archive(path, expected):
     with ZipFile(path) as package:
         entries = package.namelist()
         require(
-            len(entries) == len(expected) and set(entries) == expected,
+            len(entries) == len(expected) and set(entries) == expected.keys(),
             f"Unexpected ZIP entries: {path.name}",
         )
-        for relative in expected:
+        for relative, content in expected.items():
             require(
-                package.read(relative) == (source / relative).read_bytes(),
+                package.read(relative) == content,
                 f"ZIP content drift: {path.name}/{relative}",
             )
 
@@ -84,18 +83,12 @@ def validate(root=ROOT, *, check_archives=True):
                 == (root / "skills" / name / relative).read_bytes(),
                 f"Generated skill drift: {client}/{relative}",
             )
-        if check_archives:
-            validate_archive(
-                root / "dist" / archive_name(metadata, client),
-                plugin,
-                plugin_files(name, client),
-            )
     if check_archives:
-        validate_archive(
-            root / "dist" / archive_name(metadata, "skill"),
-            root / "skills",
-            (f"{name}/{path}" for path in SKILL_FILES),
-        )
+        for kind in ARCHIVE_KINDS:
+            validate_archive(
+                root / "dist" / archive_name(metadata, kind),
+                archive_contents(root, name, kind),
+            )
         inventory = read_json(root / "dist/manifest.json")
         require(
             set(inventory) == {"name", "version", "mcp_url", "archives"}

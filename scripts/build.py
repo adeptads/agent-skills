@@ -12,10 +12,10 @@ from public_files import (
     LOGO,
     ROOT,
     SKILL_FILES,
+    archive_contents,
     archive_name,
     expected_json,
     plugin_dir,
-    plugin_files,
     read_metadata,
     render_readme,
     validate_public_tree,
@@ -28,13 +28,13 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
 
 
-def archive(path, root, files):
+def archive(path, files):
     with ZipFile(path, "w", compression=ZIP_DEFLATED) as output:
         for relative in sorted(files):
             info = ZipInfo(relative, date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
-            output.writestr(info, (root / relative).read_bytes())
+            output.writestr(info, files[relative])
 
 
 def build():
@@ -75,12 +75,10 @@ def build():
         (plugin / "README.md").write_text(render_readme(ROOT, metadata, client))
         for relative, value in expected_json(metadata, client).items():
             write_json(ROOT / relative, value)
-        output = dist / archive_name(metadata, client)
-        archive(output, plugin, plugin_files(name, client))
+    for kind in ARCHIVE_KINDS:
+        output = dist / archive_name(metadata, kind)
+        archive(output, archive_contents(ROOT, name, kind))
         archives.append(output)
-    standalone = dist / archive_name(metadata, "skill")
-    archive(standalone, ROOT / "skills", [f"{name}/{path}" for path in SKILL_FILES])
-    archives.append(standalone)
     write_json(
         dist / "manifest.json",
         {
