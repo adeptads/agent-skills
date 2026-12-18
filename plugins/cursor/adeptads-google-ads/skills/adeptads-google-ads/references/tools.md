@@ -24,7 +24,7 @@ The version above is illustrative: copy the actual positive integer returned by 
 | `get_connection_status` | None | Signed-in connection, plan, credits and granted scopes. Follow returned actions if blocked. |
 | `list_accounts` | Omit both IDs for roots; supply both `manager_id` and `access_root_id` for children | Discover roots, managers and accessible accounts. Traverse using returned identifiers. |
 | `refresh_accounts` | Required `idempotency_key`; omit both or supply both `manager_id` and `access_root_id` | Refresh accessible accounts. Poll its task receipt before listing again. |
-| `get_campaign_setup_options` | `account`, `channel` (`SEARCH`, `DISPLAY`, `PERFORMANCE_MAX`) | Conversion catalog with `conversions_last_30_days` per action (null when unavailable), account `currency_code`, and bidding policy. No credit use or campaign change. |
+| `get_campaign_setup_options` | `account`, `channel` (`SEARCH`, `DISPLAY`, `PERFORMANCE_MAX`, `DEMAND_GEN`) | Check `creation_supported` for this account and review `creation_settings` when present. Conversion catalog with `conversions_last_30_days` per action (null when unavailable), account `currency_code`, and bidding policy. No credit use or campaign change. |
 | `resolve_geo_target` | `account`, `request` with `name`; optional `country_code`, `place_type`, `parents` | Resolve a place to one canonical Google target name/ID. Names and parents are English; `locale` is ignored. Check the returned country and type before use. |
 | `list_campaigns` | Required `account`; optional `sync` (default `true`), `campaign_status` | Campaigns for this account. Sync refreshes reporting metadata only. |
 | `get_campaign` | `account`, `campaign_id` | Current status, creation outcome, `bidding_strategy`, `bidding_status`, and `serving`: `currency_code`, `daily_budget_amount`, current included/excluded locations with names, radius and location-group counts, `location_setting`, and `networks` for Search and Display (`google_search`, `search_partners`, `display_network`, `ai_max` for Search; null for other channels). `content` lists each ad or asset group with its status, keyword and ad (or asset) counts and first 3 headlines, plus `approval` counts (`approved`, `limited`, `under_review`, `disapproved`, `unknown`) of its `approval_of` items. `geography_error`, `networks_error` and `content_error` replace parts that could not be read. |
@@ -32,7 +32,7 @@ The version above is illustrative: copy the actual positive integer returned by 
 | `create_campaign` | `account`, `request`, `idempotency_key` | Build and publish a campaign. It is always created `PAUSED`. |
 | `set_campaign_status` | `account`, `campaign_id`, `status`, `idempotency_key` | Set `ENABLED` or `PAUSED`. `ENABLED` permits serving on a production account; it does not guarantee serving. Google test accounts never serve or incur ad spend. Rejected (409) while the campaign is still being built. Returns a synchronous receipt, not a task. |
 | `update_campaign_budget` | `account`, `campaign_id`, `daily_budget_amount`, `currency_code`, `idempotency_key` | Set the average daily budget. `currency_code` must equal the account currency; a mismatch is rejected before the key is used. Synchronous receipt. |
-| `update_campaign_bidding` | `account`, `campaign_id`, `request`, `idempotency_key`; `currency_code` with any CPC or CPA amount | `request` is `{"bidding_strategy": {"type", "config"}}` with account-currency amounts. For Maximize Clicks, use `bidding_strategy.config.max_cpc_amount`, matching setup options. The optional top-level `request.max_cpc_amount` is also accepted; do not send both forms. `currency_code` must equal the account currency. Omitting a target removes the current one. `max_cpc_amount` is only for Maximize Clicks. Manual CPC is rejected before the key is used. Synchronous receipt. |
+| `update_campaign_bidding` | `account`, `campaign_id`, `request`, `idempotency_key`; `currency_code` with any CPC or CPA amount | `request` is `{"bidding_strategy": {"type", "config"}}` with account-currency amounts. For Maximize Clicks, use `bidding_strategy.config.max_cpc_amount` only when setup options allow it. The optional top-level `request.max_cpc_amount` is also accepted; do not send both forms. `currency_code` must equal the account currency. Omitting a target removes the current one. `max_cpc_amount` is only for Maximize Clicks. Manual CPC is rejected before the key is used. Synchronous receipt. |
 | `expand_campaign` | `account`, `campaign_id`, `expansion_type`, `brief`, `idempotency_key`; optional `max_new_keywords`, `target_group_ids` for CONTENT | UNIT/CONTENT publish directly; TARGETING returns a proposal for dashboard approval. |
 | `get_task_status` | `task_id`; optional `wait_seconds` (0-30) | Read a creation, expansion or refresh task issued to this user and MCP grant. With `wait_seconds`, the call returns when the status or step changes, the task ends, or the time runs out. While a creation runs, `progress` gives `last_completed_step`, `step_index` of `step_count` and `updated_at` (null before the first step finishes). |
 
@@ -42,6 +42,13 @@ The version above is illustrative: copy the actual positive integer returned by 
 
 Each period has `totals` and `days`. `cost` is in the response `currency_code`; `cost_micros` is the raw value. Every day in the window is listed; `reported=false` means Google reported no activity that day. `includes_today` marks a partial day. Interpretation rules are in [PPC checks](ppc-checks.md#reading-performance).
 
+## Demand Gen
+
+- Check setup options for the chosen account. Confirm Display Network only, image ads and custom audience groups. Optimized targeting stays off. Send audience hints in `target_users`. The creation workflow researches and publishes audiences.
+- Use Maximize Clicks or Maximize Conversions. Omit bid limits, targets and manual bids. When editing, respect `serving.can_edit_budget` and `serving.can_edit_bidding`.
+- For imported campaigns, read each group's channels, targeting modes, audiences, optimized targeting, creatives and approvals in `content.groups`. Inspect geography at `serving.geography.scope`. Report unavailable sections explicitly. Compare these settings with actual `network_breakdown` per performance period. `CONTENT` represents the Display Network.
+- Pause through `set_campaign_status`. For `serving.activation=google_ads_only`, review the setup and provide the Google Ads link for activation. Follow `migration_guidance` when replacing Display. Never remove a source campaign as part of activation. Expansion and Autopilot are unavailable.
+
 ## Creation request
 
 `request` follows `CampaignCreateRequest`:
@@ -49,14 +56,14 @@ Each period has `totals` and `days`. `cost` is in the response `currency_code`; 
 | Field | Contract |
 | --- | --- |
 | `target_url` | The operator's website URL. |
-| `advertising_channel_type` | `SEARCH`, `DISPLAY` or `PERFORMANCE_MAX`. |
+| `advertising_channel_type` | `SEARCH`, `DISPLAY`, `DEMAND_GEN` or `PERFORMANCE_MAX` when available for the chosen account. |
 | `campaign_goal` | `BRAND_AWARENESS`, `LEAD_GENERATION` or `SALES`. |
 | `conversion_selection` | `account_default` (default), or `selected_actions` with `action_resource_names` copied from setup options. |
 | `geo` | `inclusions` list; optional `exclusions`, `inclusion_ids`/`exclusion_ids` from `resolve_geo_target`, and radius targeting per schema. |
 | `daily_budget_amount`, `currency_code` | Positive daily amount. `currency_code` must equal the account currency from setup options; a mismatch (422) or an unknown account currency (409) is rejected before the key is used. Not a total campaign cap. |
 | `campaign_mode` | `STRICT` keeps strategy within the supplied audiences and geography; `CREATIVE` allows broader suggestions. Prefer `STRICT` when boundaries are fixed. |
 | `bidding_strategy` | Supported `type` and optional `config` from the bidding policy. |
-| `max_cpc_amount` | Required for `MANUAL_CPC`. For `MAXIMIZE_CLICKS`, set the ceiling in `bidding_strategy.config.max_cpc_amount` instead. Omit for conversion-based strategies. |
+| `max_cpc_amount` | Required for `MANUAL_CPC`. For `MAXIMIZE_CLICKS`, set a ceiling in `bidding_strategy.config.max_cpc_amount` only where supported. Omit for conversion-based strategies. |
 | `project_description` | Optional offer keypoints in the operator's own words or chosen from sourced candidates. |
 | `target_users` | Optional audience keypoints in the operator's own words or chosen from sourced candidates. `STRICT` keeps segments to this audience; `CREATIVE` starts from it. Empty: AdeptAds infers the audience from the site. Never send inferred text. |
 | `content_language` | Optional; inferred when omitted. |
@@ -111,11 +118,11 @@ Polling is client-driven; nothing is pushed into a closed chat. Read `status`, `
 | --- | --- | --- |
 | `ready=false` (`PENDING`, `STARTED`, `RETRY`, `IN_PROGRESS`) | No | Call again with `wait_seconds: 30`; the server waits for a change or timeout. Report `progress.last_completed_step` when it changes. Follow the skill's 30-minute handoff limit. |
 | `PENDING_APPROVAL` (`ready=true`, `successful=false`, `failed=false`) | Paused | Validate and show `review_url` with `targeting_plan`; stop polling until the operator says they decided, then poll the same `task_id`. |
-| Creation `SUCCESS` with `result_available=true` | Yes | Report the typed `result`; then ask to start the campaign. |
+| Creation `SUCCESS` with `result_available=true` | Yes | Report the typed `result`, then review `get_campaign` and follow its activation guidance. |
 | Creation `SUCCESS` with `result_available=false` | Yes | Older outcome without a result: read `get_campaign` and report from it. |
 | `refresh_accounts` `SUCCESS` | Yes | Run `list_accounts` again. |
 | Expansion `status=SUCCESS`, `overall_status=EXECUTED` | Yes | Report `persisted_resources` per operation. |
-| `PARTIAL_SUCCESS` | Yes | Report published parts, failures and `gaps`; never re-run to fill gaps. For creation, ask to start only after the operator has seen the gaps. |
+| `PARTIAL_SUCCESS` | Yes | Report published parts, failures and `gaps`; never re-run to fill gaps. Review the gaps with the operator before following activation guidance. |
 | `NO_CHANGE` (`ready=true`, `successful=false`, `failed=false`) | Yes | Report the rationale. Not a failure; UNIT/CONTENT credit is restored. |
 | `REJECTED` or `EXPIRED` (targeting) | Yes | Report the dashboard decision; do not resubmit. |
 | `FAILED` / `FAILURE` / `REVOKED` | Yes | Report the error category and step; follow `retry_policy`, including explicit no-publication guarantees. Otherwise failure alone does not rule out provider writes: read the task-linked campaign when available. |

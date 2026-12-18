@@ -59,7 +59,7 @@ The operator decides; you inform. Never block a choice or substitute a different
 - Google: spam leads are a shared responsibility. Use reCAPTCHA or server-side validation and upload offline conversions, ideally daily.
 
 **Display**
-- Google is moving Display into Demand Gen. Google says new Display creation stops later and gives no date; trade press reports early 2027, with remaining campaigns migrating in 2027. Demand Gen has no Manual CPC. Mention this when the operator chooses Display.
+- Check the account’s creation options before offering Display or Demand Gen. Use Google Ads for migrations. Confirm that the original campaign was removed and no sibling replacement is active before starting a replacement. Explain that earlier spend today does not reduce the replacement’s daily budget.
 
 **Account readiness** (new advertisers and new markets)
 - Google: new or unverified advertisers can get Limited Ad Serving, which is expanding to all surfaces through 2028.

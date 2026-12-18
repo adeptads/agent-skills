@@ -49,7 +49,8 @@ For a broad goal such as "get more leads", read campaign evidence first and lay 
 - Reuse conversation, project and account information. Capture the offer, outcome, customers, differentiators and constraints. Never invent offers, claims, serviceable locations or budgets.
 - Unless the operator already gave them, ask one grouped, optional question: what the ads should stress, and who they should reach. For each part, offer up to three candidates taken only from the operator's words or the website's text, each labeled with its source ("from your site: …"). List candidates in source order with neutral wording; never preselect, rank or mark one as recommended. Always add "Write my own" and "Skip, let AdeptAds infer from the site". Allow several choices. Say in one line what the audience changes: strict mode keeps the campaign to these audiences, creative mode treats them as a starting point, and a skip leaves the audience to AdeptAds.
 - Send as `project_description` and `target_users` only short keypoints the operator chose or wrote. Never send inferred text as the operator's offer or audience.
-- Call `get_campaign_setup_options` for the chosen account and channel. It returns the account currency, conversion actions with 30-day volume, and the bidding policy.
+- Call `get_campaign_setup_options` for the chosen account and channel. Check `creation_supported` before offering a channel. If unavailable, preserve the brief, explain the restriction and agree on a different channel. Never substitute a new type for a saved draft.
+- For Demand Gen, review `creation_settings` with the operator. New campaigns use image ads on the Google Display Network only. Each group targets a custom audience with optimized targeting off. Agree on the audience and inventory before creation. Use Maximize Clicks without a cap or Maximize Conversions with eligible actions.
 - Agree the creation inputs in the dashboard wizard's order. Show every option setup options returns; never drop one to fit a question's option limit. When they do not fit, list them and ask in text.
   1. Landing page, goal and campaign type.
   2. Daily budget in the account currency. Copy `currency_code` from setup options. Any other currency is rejected; convert with the operator instead of guessing exchange rates.
@@ -60,6 +61,7 @@ For a broad goal such as "get more leads", read campaign evidence first and lay 
   6. Campaign mode, then offer and audience keypoints as described above.
 - Before creating, show the brief in the wizard's review layout, one row each: **Account · Goal · Campaign type · Landing page · Language · Daily budget (monthly estimate: 30.4 times the daily budget) · Bidding (strategy and amount, or no limit) · Conversions (counted actions, primary or secondary) · Locations included and excluded · Mode · Offer keypoints · Audience keypoints**. Mark a row the operator skipped as "AdeptAds infers".
 - Resolve each proposed location with `resolve_geo_target`, using English names. Check the canonical place, country and type before using the name/ID pair.
+- Demand Gen does not support expansion or Autopilot.
 - Before expansion, read the campaign. State the desired addition and what must stay unchanged. For CONTENT, when the operator chooses existing groups, pass their IDs from `content.groups` as `target_group_ids`; otherwise let the workflow choose. The brief cannot set exact per-group edits or budgets.
 - Before a CONTENT expansion, ask once for the maximum new keywords (Search/Display) or search themes (PMax), with "No limit" as an option. Pass the number as `max_new_keywords`; omit it for no limit.
 - Run the advisory checks in [PPC checks](references/ppc-checks.md) before creation, expansion and start, and advise as it describes.
@@ -70,7 +72,7 @@ For a broad goal such as "get more leads", read campaign evidence first and lay 
 | Action | Ask first? |
 | --- | --- |
 | `create_campaign` | No extra question once the operator asked to create, build or launch with the agreed account, daily budget and currency, channel and locations. If they only reviewed a brief, show it and ask once. The campaign is created paused and cannot spend. |
-| `set_campaign_status` `ENABLED` | Yes, once per start. Read `get_campaign` and echo its `serving` block: account, daily budget and currency, included and excluded locations, location setting, networks, channel. Show `content` as one row per group with its first headlines, then the approval counts; name disapproved ads. Add creation gaps and PPC-check warnings in one line. If `geography_error` is present, say the locations could not be verified. Ask "Start it?" |
+| `set_campaign_status` `ENABLED` | For `serving.activation=google_ads_only`, direct the operator to Google Ads. For other campaigns, ask once per start. Read `get_campaign` and echo its `serving` block: account, daily budget and currency, included and excluded locations, location setting, networks, channel. Show `content` as one row per group with its first headlines, then the approval counts; name disapproved ads. Add creation gaps and PPC-check warnings in one line. If `geography_error` is present, say the locations could not be verified. Ask "Start it?" |
 | `set_campaign_status` `PAUSED` | No, when the operator asked for it. |
 | `update_campaign_budget` | Yes, once per change. Show the current and new daily budget in the account currency, the monthly estimate (30.4 times the daily budget), and that a single day can reach twice the daily budget. Ask "Change it?" |
 | `update_campaign_bidding` | Yes, once per change. Show the current and new strategy and target. Apply the step 4 checks. Say a strategy change restarts learning; a target change alone does not on Search. Ask "Change it?" |
@@ -91,7 +93,7 @@ For a broad goal such as "get more leads", read campaign evidence first and lay 
 - Act on each state as listed in [task states](references/tools.md#task-states).
 - At `PENDING_APPROVAL`, show the trusted review link and stop polling until the operator says they decided. There is no MCP approval tool.
 - Never start a duplicate run to recover visibility, partial publication or a missing outcome. Start a new request only when a receipt's `retry_policy` says so, after agreeing the change with the operator.
-- When creation completes, report what was built and any gaps, then ask to start the campaign.
+- When creation completes, report what was built and any gaps. Read `get_campaign` and follow its activation guidance. For Demand Gen, review the budget, locations, conversion goals, networks, audiences, optimized targeting and approvals with the operator, then link to Google Ads for activation. For other campaigns, ask whether to start.
 
 ## Report
 
