@@ -73,6 +73,8 @@ claude mcp add --transport http adeptads https://api.adeptads.ai/mcp
 
 Not sure where to start? Try: “Use AdeptAds to list my Google Ads accounts.”
 
+[Build a paused Search campaign with Claude](https://www.adeptads.ai/guides/claude-google-ads?utm_source=github&utm_medium=referral&utm_campaign=claude_guide_en_readme). Copy the account check and sample brief, then see what to review before you turn on the ads.
+
 ## What your agent can do
 
 | Build | Grow | Control |
