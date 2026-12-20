@@ -392,6 +392,11 @@ def public_files(name):
 
 def validate_public_content(relative, data):
     content = data.decode("utf-8")
+    if relative.startswith("skills/") and relative.endswith(".md"):
+        if re.search(r"^[ \t]*(?:`{3,}|~{3,})", content, re.MULTILINE):
+            raise ValueError(
+                f"Claude directory update blocked by code fence: {relative}"
+            )
     for label, pattern in PRIVATE_CONTENT:
         if re.search(pattern, content):
             raise ValueError(f"Public content rejected ({label}): {relative}")

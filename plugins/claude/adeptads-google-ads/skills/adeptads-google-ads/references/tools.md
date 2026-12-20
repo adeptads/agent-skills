@@ -4,18 +4,10 @@ Use the live `tools/list` schemas for exact types and supported values. These ar
 
 ## Account references
 
-Every campaign tool requires `account`, an object copied from `accounts[*].account_ref` in the selected account listing:
+For every campaign tool, pass the selected account’s entire `account_ref` from `list_accounts` as `account`. Copy all four fields together, unchanged.
 
-```json
-{
-  "account_id": "<account UUID from listing>",
-  "access_root_id": "<access-root UUID from listing>",
-  "platform_auth_id": "<platform-auth UUID from listing>",
-  "credential_version": 1
-}
-```
-
-The version above is illustrative: copy the actual positive integer returned by the server. These UUIDs are AdeptAds route identifiers, not Google customer IDs. Keep the account and credential route together. Never build a reference from dashboard settings.
+- `account_id`, `access_root_id` and `platform_auth_id` are AdeptAds UUIDs. Never substitute Google customer IDs or reconstruct the reference from dashboard settings.
+- `credential_version` is the positive integer returned for that account. Never assume a default.
 
 ## Tools
 
