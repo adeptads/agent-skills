@@ -8,6 +8,8 @@ ${opening}
 
 ${body}
 
+When you run out of credits for an action, AdeptAds may include a promotion for its paid plans and an upgrade link in the tool results. This can appear after a task uses your last trial credit or when you try an action with no credits left.
+
 ### Try it
 
 ${prompts}

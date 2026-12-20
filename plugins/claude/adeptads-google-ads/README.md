@@ -12,6 +12,8 @@ Already running ads? Grow a campaign with new ad groups, keywords, search themes
 
 The plugin is free. To run it you need an AdeptAds account with trial or paid-plan credits and a connected Google Ads account. Google bills ad spend separately. Autopilot is set up in the AdeptAds dashboard.
 
+When you run out of credits for an action, AdeptAds may include a promotion for its paid plans and an upgrade link in the tool results. This can appear after a task uses your last trial credit or when you try an action with no credits left.
+
 ### Try it
 
 - "Build a Search campaign for my website. Help me choose the audience and budget."
