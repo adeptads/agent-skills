@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "adeptads-google-ads",
-  "version": "0.1.7",
+  "version": "0.1.9",
   "description": "Build and grow Google Ads",
   "author": {
     "name": "AdeptAds",
@@ -17,7 +17,7 @@
         "displayName": "AdeptAds Google Ads",
         "developerName": "AdeptAds",
         "shortDescription": "Build and grow Google Ads",
-        "category": "Productivity",
+        "category": "Business & Operations",
         "capabilities": [
           "Create campaigns",
           "Expand campaigns",
@@ -33,7 +33,7 @@
           "Find useful keywords to add to this campaign. Show me the scope before making changes.",
           "Show my campaign results for the last 30 days and suggest what to do next."
         ],
-        "longDescription": "Ship your product. Launch its campaigns.\n\nTell your agent what you sell and who should see it. AdeptAds takes care of the campaign build.\n\nAdeptAds multi-agent workflows build complete, tightly targeted campaigns: several themed ad groups or asset groups, each with researched keywords, multiple ads and images where the campaign type needs them. Choose Search, Display or Performance Max in the Google Ads account you pick. New campaigns arrive paused. You look them over and decide when they go live.\n\nAlready running ads? Grow a campaign with new ad groups, keywords, search themes or locations. Read results, pause or resume, and change budgets or bidding in the same conversation. Additions to a live campaign can start serving right away; new locations wait for your approval in the AdeptAds dashboard.\n\nThe plugin is free. To run it you need an AdeptAds account with trial or paid-plan credits and a connected Google Ads account. Google bills ad spend separately. Autopilot is set up in the AdeptAds dashboard.",
+        "longDescription": "Ship your product. Launch its campaigns.\n\nTell your agent what you sell and who should see it. AdeptAds takes care of the campaign build.\n\nChoose Search, Demand Gen or Performance Max in your Google Ads account. AdeptAds coordinates specialized AI agents to research keywords for Search, build custom audiences for Demand Gen or group headlines and images by theme for Performance Max. New campaigns arrive paused. You look them over and decide when they go live.\n\nAlready running ads? Expand Search campaigns with ad groups and keywords or Performance Max campaigns with asset groups and search themes. You can add locations to either. Read results, pause or resume, and change budgets or bidding in the same conversation. New ads and keywords can go live immediately. New locations wait for your approval in the AdeptAds dashboard.\n\nConnect your Google Ads account to AdeptAds. Autopilot is set up in the AdeptAds dashboard.",
         "logo": "./assets/logo.svg",
         "composerIcon": "./assets/logo.svg"
       }

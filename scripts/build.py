@@ -18,6 +18,7 @@ from public_files import (
     plugin_dir,
     read_metadata,
     render_readme,
+    skill_content,
     validate_public_tree,
     validate_skill_frontmatter,
 )
@@ -71,7 +72,7 @@ def build():
         for relative in SKILL_FILES:
             target = plugin / "skills" / name / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / "skills" / name / relative, target)
+            target.write_bytes(skill_content(ROOT, name, client, relative))
         (plugin / "README.md").write_text(render_readme(ROOT, metadata, client))
         for relative, value in expected_json(metadata, client).items():
             write_json(ROOT / relative, value)

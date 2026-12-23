@@ -79,7 +79,7 @@ Not sure where to start? Try: “Use AdeptAds to list my Google Ads accounts.”
 
 | Build | Grow | Control |
 | --- | --- | --- |
-| A complete Search, Display or Performance Max campaign from your website and a short brief. | New ad groups, keywords, search themes and locations for campaigns you already run. | Start, pause, change budget or bidding, and read results in conversation. |
+| A complete Search, Demand Gen or Performance Max campaign from your website and a short brief. | New ad groups and keywords for Search, asset groups and search themes for Performance Max, and locations for both. | Start, pause, change budget or bidding, and read results in conversation. |
 
 ## Good to know
 
@@ -133,7 +133,7 @@ python3 scripts/validate.py
 
 Generated skill copies must not be edited independently. The builder writes ZIPs and their SHA-256 inventory to `dist/` without uploading, submitting, or deploying anything.
 
-For the [OpenAI plugin directory](https://developers.openai.com/plugins/deploy/submission), upload `adeptads-google-ads-openai-<version>.zip`. It adds the required OAuth endpoints, resource, scopes and CIMD client mode to the Codex package. The portable Codex ZIP keeps standard MCP discovery.
+For the [OpenAI plugin directory](https://developers.openai.com/plugins/deploy/submission), upload `adeptads-google-ads-openai-<version>.zip`. It includes the OAuth configuration, the eight test cases and release notes from `templates/openai-review.json`. Keep reviewer credentials in the OpenAI dashboard. The portable Codex ZIP keeps standard MCP discovery and omits the review metadata.
 
 Bump the version for every published change so installed clients receive the update. The builder removes its own older versioned ZIPs before rebuilding.
 

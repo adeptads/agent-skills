@@ -16,6 +16,7 @@ from public_files import (
     install_steps,
     plugin_dir,
     render_readme,
+    skill_content,
     validate_public_tree,
     validate_skill_frontmatter,
 )
@@ -80,7 +81,7 @@ def validate(root=ROOT, *, check_archives=True):
         for relative in SKILL_FILES:
             require(
                 (plugin / "skills" / name / relative).read_bytes()
-                == (root / "skills" / name / relative).read_bytes(),
+                == skill_content(root, name, client, relative),
                 f"Generated skill drift: {client}/{relative}",
             )
     if check_archives:

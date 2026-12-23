@@ -10,6 +10,8 @@ from urllib.parse import urljoin, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_FILES = ("SKILL.md", "references/tools.md", "references/ppc-checks.md", "LICENSE")
 README_TEMPLATE = "templates/plugin-README.md"
+OPENAI_REVIEW = "templates/openai-review.json"
+OPENAI_DEVELOPER_NAME = "AdeptAds, Inc."
 LOGO = "assets/logo.svg"
 SCHEMA_BASE = "https://agent-plugins.org/schemas/1.0.0"
 CLIENTS = {
@@ -76,6 +78,33 @@ def plugin_files(name, client):
     )
 
 
+def openai_review(root):
+    data = json.loads((root / OPENAI_REVIEW).read_text())
+    if (
+        set(data) != {"review", "publication"}
+        or set(data["review"]) != {"test_cases"}
+        or set(data["publication"]) != {"release_notes"}
+        or not data["publication"]["release_notes"].strip()
+    ):
+        raise ValueError("Invalid OpenAI review metadata")
+    cases = data["review"]["test_cases"]
+    if set(cases) != {"positive", "negative"}:
+        raise ValueError("Unexpected OpenAI test case groups")
+    for group, count in (("positive", 5), ("negative", 3)):
+        fields = {"description", "prompt"}
+        if group == "positive":
+            fields.update({"tools_triggered", "expected_behavior"})
+        items = cases[group]
+        if not isinstance(items, list) or len(items) != count:
+            raise ValueError(f"Expected {count} {group} OpenAI cases")
+        for case in items:
+            if set(case) != fields or not all(
+                isinstance(v, str) and v.strip() for v in case.values()
+            ):
+                raise ValueError(f"Invalid {group} OpenAI case")
+    return data
+
+
 def archive_contents(root: Path, name: str, kind: str) -> dict[str, bytes]:
     if kind == "skill":
         return {
@@ -86,6 +115,14 @@ def archive_contents(root: Path, name: str, kind: str) -> dict[str, bytes]:
     plugin = root / plugin_dir(name, client)
     files = {path: (plugin / path).read_bytes() for path in plugin_files(name, client)}
     if kind == "openai":
+        manifest = json.loads(files["plugin.json"])
+        manifest["author"]["name"] = OPENAI_DEVELOPER_NAME
+        extension = manifest["extensions"]["com.openai"]
+        extension["interface"]["developerName"] = OPENAI_DEVELOPER_NAME
+        extension.update(openai_review(root))
+        files["plugin.json"] = (
+            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+        ).encode()
         # OpenAI requires per-server extensions that the portable MCP schema excludes.
         path = CLIENTS[client]["mcp"]
         connection = json.loads(files[path])
@@ -163,7 +200,7 @@ def expected_json(metadata, client):
                         "installation": "AVAILABLE",
                         "authentication": "ON_INSTALL",
                     },
-                    "category": "Productivity",
+                    "category": listing["category"],
                 }
             ],
         }
@@ -232,11 +269,37 @@ def install_steps(metadata, client):
     )
 
 
+def listing_body(listing, client):
+    body = listing["clients"][client].get("body", listing["body"])
+    return Template(body).substitute(
+        credit_requirement=(
+            "" if client == "codex"
+            else " Creating and expanding campaigns requires available AdeptAds credits."
+        )
+    )
+
+
 def listing_description(metadata, client):
     listing = metadata["config"]["listing"]
     copy = listing["clients"][client]
-    body = copy.get("body", listing["body"])
+    body = listing_body(listing, client)
     return f"{copy['headline']}\n\n{copy['opening']}\n\n{body}"
+
+
+def skill_content(root, name, client, relative):
+    data = (root / "skills" / name / relative).read_bytes()
+    if client != "codex" or relative != "SKILL.md":
+        return data
+    # Both OpenAI packages are built from the Codex plugin.
+    text, count = re.subn(
+        r"(?m)^- [^\n]*`upgrade_offer`[^\n]*$",
+        "- If the requested action lacks credits, explain the limit and stop. "
+        "Check access and ask for confirmation before resuming. Never replay completed work.",
+        data.decode(),
+    )
+    if count != 1:
+        raise ValueError("Expected one credit offer instruction in the shared skill")
+    return text.encode()
 
 
 def render_readme(root, metadata, client):
@@ -244,10 +307,18 @@ def render_readme(root, metadata, client):
     listing = metadata["config"]["listing"]
     copy = listing["clients"][client]
     text = template.substitute(
+        credit_notice=(
+            "If you lack credits for an action, AdeptAds explains why it is unavailable."
+            if client == "codex"
+            else "When you run out of credits for an action, AdeptAds may include a "
+            "promotion for its paid plans and an upgrade link in the tool results. "
+            "This can appear after a task uses your last trial credit or when you "
+            "try an action with no credits left."
+        ),
         display_name=metadata["config"]["displayName"],
         headline=copy["headline"],
         opening=copy["opening"],
-        body=copy.get("body", listing["body"]),
+        body=listing_body(listing, client),
         prompts="\n".join(f'- "{prompt}"' for prompt in listing["defaultPrompt"]),
     )
     return text.rstrip("\n") + "\n"
@@ -376,6 +447,7 @@ def public_files(name):
         LOGO,
         "package.json",
         README_TEMPLATE,
+        OPENAI_REVIEW,
         "scripts/build.py",
         "scripts/export.py",
         "scripts/public_files.py",

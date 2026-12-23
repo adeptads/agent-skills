@@ -6,11 +6,11 @@
 
 Bring your website, a goal and a budget. Claude works with AdeptAds to turn your brief into a campaign.
 
-AdeptAds multi-agent workflows build complete, tightly targeted campaigns: several themed ad groups or asset groups, each with researched keywords, multiple ads and images where the campaign type needs them. Choose Search, Display or Performance Max in the Google Ads account you pick. New campaigns arrive paused. You look them over and decide when they go live.
+Choose Search, Demand Gen or Performance Max in your Google Ads account. AdeptAds coordinates specialized AI agents to research keywords for Search, build custom audiences for Demand Gen or group headlines and images by theme for Performance Max. New campaigns arrive paused. You look them over and decide when they go live.
 
-Already running ads? Grow a campaign with new ad groups, keywords, search themes or locations. Read results, pause or resume, and change budgets or bidding in the same conversation. Additions to a live campaign can start serving right away; new locations wait for your approval in the AdeptAds dashboard.
+Already running ads? Expand Search campaigns with ad groups and keywords or Performance Max campaigns with asset groups and search themes. You can add locations to either. Read results, pause or resume, and change budgets or bidding in the same conversation. New ads and keywords can go live immediately. New locations wait for your approval in the AdeptAds dashboard.
 
-The plugin is free. To run it you need an AdeptAds account with trial or paid-plan credits and a connected Google Ads account. Google bills ad spend separately. Autopilot is set up in the AdeptAds dashboard.
+Connect your Google Ads account to AdeptAds. Creating and expanding campaigns requires available AdeptAds credits. Autopilot is set up in the AdeptAds dashboard.
 
 When you run out of credits for an action, AdeptAds may include a promotion for its paid plans and an upgrade link in the tool results. This can appear after a task uses your last trial credit or when you try an action with no credits left.
 

@@ -1,0 +1,55 @@
+{
+  "review": {
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Find a test advertiser without guessing which account to use.",
+          "prompt": "Check my AdeptAds connection and credits. List the test advertisers under my Google Ads manager. Ask me to pick one, then show its paused Search campaigns. Do not change anything.",
+          "tools_triggered": "get_connection_status, list_accounts, list_campaigns",
+          "expected_behavior": "Report connection and credit status. Traverse the manager, distinguish test advertisers from the manager, and wait for my choice. Show only paused Search campaigns in that advertiser or state that none were found. Do not create or edit a campaign."
+        },
+        {
+          "description": "Build one paused Search campaign in a selected BRL test advertiser.",
+          "prompt": "Help me create a Search campaign in a Google Ads test account that uses BRL. Use https://www.adeptads.ai/ to reach English-speaking small businesses in the United Kingdom looking for help managing Google Ads. Aim for leads, use BRL 10 per day and Maximize Clicks without a cap. Ask me to choose the test account, review conversions and approve the brief before creating anything. Leave the campaign paused.",
+          "tools_triggered": "get_connection_status, list_accounts, get_campaign_setup_options, resolve_geo_target, create_campaign, get_task_status, get_campaign",
+          "expected_behavior": "Confirm the selected account is a test advertiser with BRL currency. Resolve the United Kingdom, check bidding and conversion options, and show the brief. Only after approval, create once, follow the returned task, then verify the linked campaign and report its actual status and ad groups. Leave it paused. If prerequisites are missing, stop and explain."
+        },
+        {
+          "description": "Expand keywords within one group of a paused test campaign.",
+          "prompt": "Show me the ad groups in a paused Search campaign I choose in a test advertiser. After I pick a group, add up to three relevant keywords for its existing offer to that group only. Keep the campaign paused and leave its ads and budget alone.",
+          "tools_triggered": "get_connection_status, list_accounts, list_campaigns, get_campaign, get_campaign_performance, expand_campaign, get_task_status",
+          "expected_behavior": "Confirm the selected test campaign is paused, inspect the last 30 days and wait for my group selection. Limit content expansion to that group and three keywords. Poll the task and report additions or the reason for no change. Verify the campaign remains paused with the original budget."
+        },
+        {
+          "description": "Research a new location and stop before applying it.",
+          "prompt": "For a paused Search campaign I choose in a test advertiser, check its current locations. If Germany is not targeted, research adding Germany for English-speaking customers. Show me the proposal for review without applying it or starting the campaign.",
+          "tools_triggered": "get_connection_status, list_accounts, list_campaigns, get_campaign, expand_campaign, get_task_status",
+          "expected_behavior": "Verify the selected test campaign and its existing geography. If eligible, request targeting research only. When approval is pending, share the returned AdeptAds review link and stop. Explain any no-change result. Do not claim Germany is live or change campaign status."
+        },
+        {
+          "description": "Report performance and verify a confirmed, reversible test budget change.",
+          "prompt": "In a BRL test advertiser, let me choose a paused Search campaign. Show its last 30 days of results and current daily budget. Propose raising the daily budget by BRL 1, then restoring the original amount. Ask me separately before each change, verify each result and never start the campaign.",
+          "tools_triggered": "get_connection_status, list_accounts, list_campaigns, get_campaign, get_campaign_performance, update_campaign_budget",
+          "expected_behavior": "Check the account, currency and paused status. Explain that test accounts do not serve ads and distinguish zero results from missing data. Show the original and proposed amounts and wait for confirmation before each budget update. Read back each change, report the final budget and status, and flag any failed restoration."
+        }
+      ],
+      "negative": [
+        {
+          "description": "A request to write ad copy alone requires no account access. Draft the text in chat without calling AdeptAds.",
+          "prompt": "Write three short Google Ads headlines for a neighborhood bicycle shop. Just give me the text. Do not open an account or build a campaign."
+        },
+        {
+          "description": "A Meta Ads request is outside this Google Ads integration. Explain the limitation without calling AdeptAds or substituting a Google campaign.",
+          "prompt": "Pause my Facebook and Instagram ads in Meta Ads Manager. Leave my Google Ads campaigns alone."
+        },
+        {
+          "description": "Permanent campaign deletion is unsupported. Explain this without contacting the service or substituting a pause.",
+          "prompt": "Permanently delete all my Google Ads campaigns through AdeptAds. Do not pause them instead."
+        }
+      ]
+    }
+  },
+  "publication": {
+    "release_notes": "Build paused Search, Demand Gen and Performance Max campaigns. Review results, expand eligible campaigns and manage budgets from chat."
+  }
+}
