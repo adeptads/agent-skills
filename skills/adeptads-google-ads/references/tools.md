@@ -9,11 +9,24 @@ For every campaign tool, pass the selected account’s entire `account_ref` from
 - `account_id`, `access_root_id` and `platform_auth_id` are AdeptAds UUIDs. Never substitute Google customer IDs or reconstruct the reference from dashboard settings.
 - `credential_version` is the positive integer returned for that account. Never assume a default.
 
+## Account discovery
+
+Start with `list_accounts` without IDs. To inspect a manager, pass its `id` as `manager_id` and its `account_ref.access_root_id` as `access_root_id`. Keep the original root through nested managers. Follow the requested route when specified. Inspect relevant branches before deciding there is only one match. Never target a manager or an account with `selectable=false`.
+
+| `discovery_state` | Action for this scope |
+| --- | --- |
+| `unknown` | Pass the returned `refresh_args` unchanged to `refresh_accounts` once. Follow the receipt and [poll](#task-states). On success repeat the original `list_accounts` call. If still unknown, report incomplete discovery and stop. |
+| `loaded` | Use the returned accounts. An empty list means this scope has no accessible accounts. Check relevant manager branches before drawing a wider conclusion. |
+| `partial` | Flag incomplete results. Use a clearly identified, available advertiser only. Never assume the only visible account is the intended one. |
+| `error` | Report the lookup failure. Do not infer that the operator has no accounts. |
+
+Never silently substitute another account when a requested one is missing. Refreshing the list needs only `ads:read` and leaves the dashboard selection unchanged.
+
 ## Tools
 
 | Tool | Arguments | Use |
 | --- | --- | --- |
-| `get_connection_status` | None | Signed-in connection, plan, credits and granted scopes. Follow returned actions if blocked. |
+| `get_connection_status` | Optional `intent` (`create`, `expand`, `analyze`, `manage`) | Send the known workflow when starting the task. Check connection, plan, credits and granted scopes. Follow returned actions if blocked. |
 | `list_accounts` | Omit both IDs for roots; supply both `manager_id` and `access_root_id` for children | Discover roots, managers and accessible accounts. Traverse using returned identifiers. |
 | `refresh_accounts` | Required `idempotency_key`; omit both or supply both `manager_id` and `access_root_id` | Refresh accessible accounts. Poll its task receipt before listing again. |
 | `get_campaign_setup_options` | `account`, `channel` (`SEARCH`, `DISPLAY`, `PERFORMANCE_MAX`, `DEMAND_GEN`) | Check `creation_supported` for this account and review `creation_settings` when present. Conversion catalog with `conversions_last_30_days` per action (null when unavailable), account `currency_code`, and bidding policy. No credit use or campaign change. |

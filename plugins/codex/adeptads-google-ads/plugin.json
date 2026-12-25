@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "adeptads-google-ads",
-  "version": "0.1.9",
+  "version": "0.1.14",
   "description": "Build and grow Google Ads",
   "author": {
     "name": "AdeptAds",

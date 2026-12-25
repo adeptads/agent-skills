@@ -19,10 +19,11 @@ When you run out of credits for an action, AdeptAds may include a promotion for 
 - "Build a Search campaign for my website. Help me choose the audience and budget."
 - "Find useful keywords to add to this campaign. Show me the scope before making changes."
 - "Show my campaign results for the last 30 days and suggest what to do next."
+- "Help me change a campaign's daily budget. Show me the change before applying it."
 
 ### Your data and control
 
-This plugin connects your agent to AdeptAds. Sign in through the OAuth prompt, connect Google Ads and choose the account you want to use. Keep credentials out of chat.
+Sign in when prompted and select **Connect Google Ads**. If more than one account matches your request, your agent will ask which one to use. Keep credentials out of chat.
 
 Your agent sends AdeptAds your request and the account and campaign details needed to carry it out.
 

@@ -5,14 +5,14 @@
         {
           "description": "Find a test advertiser without guessing which account to use.",
           "prompt": "Check my AdeptAds connection and credits. List the test advertisers under my Google Ads manager. Ask me to pick one, then show its paused Search campaigns. Do not change anything.",
-          "tools_triggered": "get_connection_status, list_accounts, list_campaigns",
-          "expected_behavior": "Report connection and credit status. Traverse the manager, distinguish test advertisers from the manager, and wait for my choice. Show only paused Search campaigns in that advertiser or state that none were found. Do not create or edit a campaign."
+          "tools_triggered": "get_connection_status, list_accounts, refresh_accounts, get_task_status, list_campaigns",
+          "expected_behavior": "Report connection and credit status. Skip refresh and polling for loaded scopes. For each unknown scope, refresh once, poll and list it again on success. If still unknown, report incomplete discovery and stop. Traverse the manager, distinguish test advertisers from the manager, and wait for my choice. Show only paused Search campaigns in that advertiser or state that none were found. Do not create or edit a campaign."
         },
         {
           "description": "Build one paused Search campaign in a selected BRL test advertiser.",
           "prompt": "Help me create a Search campaign in a Google Ads test account that uses BRL. Use https://www.adeptads.ai/ to reach English-speaking small businesses in the United Kingdom looking for help managing Google Ads. Aim for leads, use BRL 10 per day and Maximize Clicks without a cap. Ask me to choose the test account, review conversions and approve the brief before creating anything. Leave the campaign paused.",
           "tools_triggered": "get_connection_status, list_accounts, get_campaign_setup_options, resolve_geo_target, create_campaign, get_task_status, get_campaign",
-          "expected_behavior": "Confirm the selected account is a test advertiser with BRL currency. Resolve the United Kingdom, check bidding and conversion options, and show the brief. Only after approval, create once, follow the returned task, then verify the linked campaign and report its actual status and ad groups. Leave it paused. If prerequisites are missing, stop and explain."
+          "expected_behavior": "Keep the creation request through sign-in, even if the account already has campaigns. Confirm the selected account is a test advertiser with BRL currency. Resolve the United Kingdom, check bidding and conversion options, and show the brief. Only after approval, create once, follow the returned task, then verify the linked campaign and report its actual status and ad groups. Leave it paused. If prerequisites are missing, stop and explain."
         },
         {
           "description": "Expand keywords within one group of a paused test campaign.",
