@@ -1,7 +1,7 @@
 {
   "name": "adeptads-google-ads",
-  "version": "0.1.14",
-  "description": "Build and grow Google Ads",
+  "version": "0.1.15",
+  "description": "Your AI team for Google Ads",
   "author": {
     "name": "AdeptAds",
     "email": "contact@adeptads.ai",
@@ -11,6 +11,14 @@
   "license": "MIT",
   "displayName": "AdeptAds Google Ads",
   "homepage": "https://www.adeptads.ai/",
+  "keywords": [
+    "AI agents",
+    "multi-agent workflows",
+    "Google Ads",
+    "PPC automation",
+    "campaign management",
+    "paid search"
+  ],
   "icon": "./assets/logo.svg",
   "documentationUrl": "https://github.com/adeptads/agent-skills#readme",
   "supportUrl": "https://www.adeptads.ai/#about-contact",

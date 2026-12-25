@@ -1,7 +1,7 @@
 {
   "name": "adeptads-google-ads",
-  "version": "0.1.14",
-  "description": "Build and grow Google Ads campaigns from your website, right in Cursor.",
+  "version": "0.1.15",
+  "description": "One brief. A team of AI agents. A complete Google Ads campaign.",
   "author": {
     "name": "AdeptAds",
     "email": "contact@adeptads.ai"
@@ -11,10 +11,12 @@
   "displayName": "AdeptAds Google Ads",
   "homepage": "https://www.adeptads.ai/",
   "keywords": [
+    "ai-agents",
+    "multi-agent-workflows",
     "google-ads",
-    "advertising",
-    "ppc",
-    "campaigns"
+    "ppc-automation",
+    "campaign-management",
+    "paid-search"
   ],
   "logo": "assets/logo.svg"
 }

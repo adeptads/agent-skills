@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Skip the Google Ads tabs. Just ask. Your agent brings the brief. AdeptAds builds the campaign." width="100%">
+  <img src="assets/banner.svg" alt="Your AI team for Google Ads. One brief becomes a complete, paused campaign." width="100%">
 </p>
 
-<h1 align="center">AdeptAds agent skills 🚀</h1>
+<h1 align="center">AdeptAds · Your AI team for Google Ads</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Claude_Code-plugin-ed311f" alt="Claude Code plugin">
@@ -13,7 +13,11 @@
 </p>
 
 <p align="center">
-  Tell your AI agent what you sell and who should see it. AdeptAds researches your offer, plans the ad groups, writes the ads and creates the images. You look it over and decide when it goes live.
+  <strong>One brief. A team of AI agents. A complete Google Ads campaign.</strong>
+</p>
+
+<p align="center">
+  Share your website, goal and budget with Claude, Codex or Cursor. AdeptAds coordinates specialized AI agents to research your offer, plan ad groups, write ads and build a campaign in your Google Ads account. New campaigns arrive paused for your review.
 </p>
 
 ## See it in action
@@ -24,14 +28,18 @@
 
 *Example sessions. Your numbers will be your own.*
 
-## How it works
+## How the agents work together
+
+For a plumbing company in Austin, the website analyst checks which services the business actually offers. The keyword specialist finds searches for those services. The strategist separates urgent repairs from planned installations so the team can write a different ad for each.
+
+Already running campaigns? Ask which ones bring in leads, expand an existing campaign or start a new one. You can also adjust budgets and bidding from chat.
 
 <p align="center">
   <img src="assets/how-it-works.svg" alt="You ask: website, goal, budget. Agent fills gaps: one brief to agree. AdeptAds builds: 10 to 20 minutes, paused. You say start: ads go live." width="100%">
 </p>
 
 > [!IMPORTANT]
-> Campaigns arrive paused. Nothing spends until you say start.
+> New campaigns arrive paused. You decide when they go live. Adding ads or keywords to a running campaign can affect delivery immediately.
 
 ## Install
 

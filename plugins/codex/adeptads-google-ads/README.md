@@ -2,13 +2,13 @@
 
 # AdeptAds Google Ads
 
-**Ship your product. Launch its campaigns.**
+**One brief. A team of AI agents. A complete Google Ads campaign.**
 
-Tell your agent what you sell and who should see it. AdeptAds takes care of the campaign build.
+Give Codex your website, goal and budget. AdeptAds coordinates specialized AI agents to research your business, write ads and build the campaign in your Google Ads account.
 
-Choose Search, Demand Gen or Performance Max in your Google Ads account. AdeptAds coordinates specialized AI agents to research keywords for Search, build custom audiences for Demand Gen or group headlines and images by theme for Performance Max. New campaigns arrive paused. You look them over and decide when they go live.
+For Search, one agent researches keywords, another groups them by intent, and a copywriter drafts ads for each group. For Demand Gen, the team builds custom audiences. For Performance Max, it groups headlines and images by theme. New campaigns arrive paused for your review. You decide when they go live.
 
-Already running ads? Expand Search campaigns with ad groups and keywords or Performance Max campaigns with asset groups and search themes. You can add locations to either. Read results, pause or resume, and change budgets or bidding in the same conversation. New ads and keywords can go live immediately. New locations wait for your approval in the AdeptAds dashboard.
+Already running ads? Ask which campaigns drove conversions, then have the team research gaps and expand a Search or Performance Max campaign. You can also pause or resume campaigns and change budgets or bidding. New ads and keywords can go live immediately. New locations wait for your approval in the AdeptAds dashboard.
 
 Connect your Google Ads account to AdeptAds. Autopilot is set up in the AdeptAds dashboard.
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-labelledby="t">
-  <title id="t">Skip the Google Ads tabs. Just ask. A chat prompt becomes a finished, paused Google Ads campaign.</title>
+  <title id="t">Your AI team for Google Ads. One brief becomes a complete, paused campaign.</title>
   <rect width="1200" height="380" rx="20" fill="#f8fafc"/>
   <circle cx="1100" cy="30" r="170" fill="#fde6e6"/>
   <circle cx="110" cy="400" r="120" fill="#f1f5f9"/>
@@ -8,9 +8,9 @@
   </g>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="118" y="84" font-size="28" fill="#0f172a"><tspan font-weight="700">AdeptAds</tspan><tspan dx="12" font-size="18" fill="#475569">agent skills</tspan></text>
-    <text x="64" y="176" font-weight="800" font-size="48" fill="#0f172a">Skip the Google Ads</text>
-    <text x="64" y="234" font-weight="800" font-size="48" fill="#0f172a">tabs. <tspan fill="#ed311f">Just ask.</tspan></text>
-    <text x="64" y="292" font-size="19" fill="#475569">Your agent brings the brief. AdeptAds builds the campaign.</text>
+    <text x="64" y="176" font-weight="800" font-size="48" fill="#0f172a">Your AI team</text>
+    <text x="64" y="234" font-weight="800" font-size="48" fill="#0f172a">for <tspan fill="#ed311f">Google Ads</tspan></text>
+    <text x="64" y="292" font-size="19" fill="#475569">One brief becomes a complete, paused campaign.</text>
     <rect x="730" y="56" width="390" height="84" rx="18" fill="#0f172a"/>
     <path d="M1088 140l22 22l-2-22z" fill="#0f172a"/>
     <text x="754" y="92" font-size="18" fill="#ffffff">New Search campaign for my site.</text>

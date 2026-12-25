@@ -2,11 +2,13 @@
 
 # AdeptAds Google Ads
 
-**Build and grow Google Ads campaigns from your website, right in Cursor.**
+**One brief. A team of AI agents. A complete Google Ads campaign.**
 
-Give Cursor your website, audience, and daily budget. AdeptAds builds a Search, Demand Gen, or Performance Max campaign in your Google Ads account.
+Give Cursor your website, goal and budget. AdeptAds coordinates specialized AI agents to research your business, write ads and build the campaign in your Google Ads account.
 
-Already running ads? Ask Cursor which campaigns drove conversions in the last 30 days, then expand a Search or Performance Max campaign.
+Choose Search, Demand Gen or Performance Max. New campaigns arrive paused for your review. You decide when they go live.
+
+Already running ads? Ask Cursor which campaigns drove conversions in the last 30 days. The team can research keywords, write ads and expand your Search or Performance Max campaigns. New ads and keywords can go live immediately.
 
 The plugin is free. Running a workflow requires an AdeptAds account with trial or paid credits and a connected Google Ads account. Google bills ad spend separately.
 

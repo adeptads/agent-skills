@@ -13,6 +13,14 @@ README_TEMPLATE = "templates/plugin-README.md"
 OPENAI_REVIEW = "templates/openai-review.json"
 OPENAI_DEVELOPER_NAME = "AdeptAds, Inc."
 LOGO = "assets/logo.svg"
+KEYWORDS = [
+    "AI agents",
+    "multi-agent workflows",
+    "Google Ads",
+    "PPC automation",
+    "campaign management",
+    "paid search",
+]
 SCHEMA_BASE = "https://agent-plugins.org/schemas/1.0.0"
 CLIENTS = {
     "codex": {
@@ -212,7 +220,7 @@ def expected_json(metadata, client):
             "description": config["listing"]["clients"][client]["headline"],
             "author": author,
             "homepage": config["listing"]["websiteURL"],
-            "keywords": ["google-ads", "advertising", "ppc", "campaigns"],
+            "keywords": [word.lower().replace(" ", "-") for word in KEYWORDS],
             "logo": LOGO,
         }
         connection = {"mcpServers": {"adeptads": server}}
@@ -227,6 +235,7 @@ def expected_json(metadata, client):
             **common,
             "displayName": config["displayName"],
             "homepage": listing["websiteURL"],
+            "keywords": KEYWORDS,
             "icon": f"./{LOGO}",
             "documentationUrl": metadata["repository"] + "#readme",
             "supportUrl": listing["supportURL"],
