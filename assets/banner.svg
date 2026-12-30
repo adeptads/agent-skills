@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-labelledby="t">
-  <title id="t">Your AI team for Google Ads. One brief becomes a complete, paused campaign.</title>
+  <title id="t">Your AI team for Google Ads. Build a campaign or expand one you already run.</title>
   <rect width="1200" height="380" rx="20" fill="#f8fafc"/>
   <circle cx="1100" cy="30" r="170" fill="#fde6e6"/>
   <circle cx="110" cy="400" r="120" fill="#f1f5f9"/>
@@ -10,17 +10,17 @@
     <text x="118" y="84" font-size="28" fill="#0f172a"><tspan font-weight="700">AdeptAds</tspan><tspan dx="12" font-size="18" fill="#475569">agent skills</tspan></text>
     <text x="64" y="176" font-weight="800" font-size="48" fill="#0f172a">Your AI team</text>
     <text x="64" y="234" font-weight="800" font-size="48" fill="#0f172a">for <tspan fill="#ed311f">Google Ads</tspan></text>
-    <text x="64" y="292" font-size="19" fill="#475569">One brief becomes a complete, paused campaign.</text>
+    <text x="64" y="292" font-size="19" fill="#475569">Build a campaign or expand one you already run.</text>
     <rect x="730" y="56" width="390" height="84" rx="18" fill="#0f172a"/>
     <path d="M1088 140l22 22l-2-22z" fill="#0f172a"/>
-    <text x="754" y="92" font-size="18" fill="#ffffff">New Search campaign for my site.</text>
-    <text x="754" y="118" font-size="18" fill="#ffffff">Leads, Austin, $40 a day.</text>
+    <text x="754" y="92" font-size="18" fill="#ffffff">Promote my software in the UK.</text>
+    <text x="754" y="118" font-size="18" fill="#ffffff">Build a Search campaign.</text>
     <rect x="690" y="184" width="430" height="150" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
-    <text x="716" y="224" font-weight="600" font-size="20" fill="#0f172a">Campaign ready</text>
+    <text x="716" y="224" font-weight="600" font-size="20" fill="#0f172a">Campaign built</text>
     <rect x="1006" y="204" width="90" height="28" rx="14" fill="#fde6e6"/>
-    <text x="1051" y="223" text-anchor="middle" font-size="14" font-weight="600" fill="#ac2c20">paused</text>
-    <text x="716" y="258" font-size="16" fill="#475569">4 ad groups · 38 keywords · 12 ads</text>
+    <text x="1051" y="223" text-anchor="middle" font-size="14" font-weight="600" fill="#ac2c20">test run</text>
+    <text x="716" y="258" font-size="16" fill="#475569">5 ad groups · 19 keywords · 15 ads</text>
     <rect x="716" y="278" width="130" height="38" rx="10" fill="#ed311f"/>
-    <text x="781" y="303" text-anchor="middle" font-weight="600" font-size="17" fill="#ffffff">Start it?</text>
+    <text x="781" y="303" text-anchor="middle" font-weight="600" font-size="17" fill="#ffffff">View ads</text>
   </g>
 </svg>

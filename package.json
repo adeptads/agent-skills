@@ -1,7 +1,7 @@
 {
   "name": "adeptads-google-ads",
-  "version": "0.1.15",
-  "description": "Your AI team for Google Ads",
+  "version": "0.1.16",
+  "description": "Create and expand Google Ads campaigns with specialist AI agents. Turn a brief into ad groups, keywords and ads, or add a new service to a campaign you already run.",
   "private": true,
   "repository": "https://github.com/adeptads/agent-skills",
   "author": {
@@ -14,21 +14,21 @@
     "displayName": "AdeptAds Google Ads",
     "mcpUrl": "https://api.adeptads.ai/mcp",
     "listing": {
-      "shortDescription": "Your AI team for Google Ads",
-      "body": "For Search, one agent researches keywords, another groups them by intent, and a copywriter drafts ads for each group. For Demand Gen, the team builds custom audiences. For Performance Max, it groups headlines and images by theme. New campaigns arrive paused for your review. You decide when they go live.\n\nAlready running ads? Ask which campaigns drove conversions, then have the team research gaps and expand a Search or Performance Max campaign. You can also pause or resume campaigns and change budgets or bidding. New ads and keywords can go live immediately. New locations wait for your approval in the AdeptAds dashboard.\n\nConnect your Google Ads account to AdeptAds.${credit_requirement} Autopilot is set up in the AdeptAds dashboard.",
+      "shortDescription": "Create and expand Google Ads",
+      "body": "In one test, the team turned a brief into 5 ad groups and 15 Search ads in about 8 minutes. We estimate 3–5 hours by hand, before final review. For each group, the team researches keywords and writes 3 ads with headlines, descriptions and matching landing pages. It also prepares relevant sitelinks and callouts.\n\nTo expand a campaign, tell the team what changed. If your bike shop starts selling brake pads, the team can add a product ad group with its own keywords, ads and shop page while keeping repair ads focused on bookings. In one keyword-only update, adding 3 keywords took 48 seconds, compared with an estimated 15–30 minutes by hand. Timing excludes approval and final review.\n\nYou can also create Demand Gen and Performance Max campaigns, expand Performance Max, inspect results and adjust budgets or bidding. For ongoing optimization, set up Autopilot in the AdeptAds dashboard. It checks results and proposes improvements. Budget changes and expansion need your approval.\n\nConnect your Google Ads account to AdeptAds.${credit_requirement} New campaigns start paused. New ad groups and keywords in a running campaign can spend immediately. New locations require dashboard approval.",
       "clients": {
         "codex": {
-          "headline": "One brief. A team of AI agents. A complete Google Ads campaign.",
-          "opening": "Give Codex your website, goal and budget. AdeptAds coordinates specialized AI agents to research your business, write ads and build the campaign in your Google Ads account."
+          "headline": "Create and expand Google Ads campaigns with a team of specialist AI agents.",
+          "opening": "Give Codex your website, goal and budget or tell it which service you want to add. The AdeptAds plugin runs proprietary multi-agent workflows for campaign creation and expansion in your chosen Google Ads account."
         },
         "claude": {
-          "headline": "One brief. A team of AI agents. A complete Google Ads campaign.",
-          "opening": "Give Claude your website, goal and budget. AdeptAds coordinates specialized AI agents to research your business, write ads and build the campaign in your Google Ads account."
+          "headline": "Create and expand Google Ads campaigns with a team of specialist AI agents.",
+          "opening": "Give Claude your website, goal and budget or tell it which service you want to add. The AdeptAds plugin runs proprietary multi-agent workflows for campaign creation and expansion in your chosen Google Ads account."
         },
         "cursor": {
-          "headline": "One brief. A team of AI agents. A complete Google Ads campaign.",
-          "opening": "Give Cursor your website, goal and budget. AdeptAds coordinates specialized AI agents to research your business, write ads and build the campaign in your Google Ads account.",
-          "body": "Choose Search, Demand Gen or Performance Max. New campaigns arrive paused for your review. You decide when they go live.\n\nAlready running ads? Ask Cursor which campaigns drove conversions in the last 30 days. The team can research keywords, write ads and expand your Search or Performance Max campaigns. New ads and keywords can go live immediately.\n\nThe plugin is free. Running a workflow requires an AdeptAds account with trial or paid credits and a connected Google Ads account. Google bills ad spend separately."
+          "headline": "Create and expand Google Ads campaigns with a team of specialist AI agents.",
+          "opening": "Give Cursor your website, goal and budget or tell it which service you want to add. The AdeptAds plugin runs proprietary multi-agent workflows for campaign creation and expansion in your chosen Google Ads account.",
+          "body": "In one test the team built 5 ad groups and 15 Search ads in about 8 minutes, compared with an estimated 3–5 hours by hand before final review. Each group gets its own keywords and 3 ads. To expand a bike shop campaign, the team can add a group for brake pad sales and keep repair ads focused on appointments.\n\nYou can also create Demand Gen and Performance Max campaigns and expand Performance Max. For ongoing recommendations, set up Autopilot in the paid dashboard. Budget changes and expansion need your approval.\n\nThe plugin is free. Workflows require an AdeptAds account with trial or paid credits and a connected Google Ads account. Google bills ad spend separately. New campaigns start paused. New ad groups and keywords in a running campaign can spend immediately. New locations require dashboard approval."
         }
       },
       "category": "Business & Operations",
@@ -38,13 +38,13 @@
         "Inspect performance",
         "Manage campaign settings"
       ],
-      "websiteURL": "https://www.adeptads.ai/",
+      "websiteURL": "https://www.adeptads.ai/agents",
       "supportURL": "https://www.adeptads.ai/#about-contact",
       "privacyPolicyURL": "https://www.adeptads.ai/privacy-policy",
       "termsOfServiceURL": "https://www.adeptads.ai/terms-of-service",
       "defaultPrompt": [
-        "Build a Search campaign for my website. Help me choose the audience and budget.",
-        "Find useful keywords to add to this campaign. Show me the scope before making changes.",
+        "Build a Search campaign from my website. Check the advertiser and ask me to approve the brief before creating anything.",
+        "Help me add a service to my Search campaign. Show the new ad group and what stays unchanged. Wait for my approval.",
         "Show my campaign results for the last 30 days and suggest what to do next."
       ]
     }

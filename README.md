@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Your AI team for Google Ads. One brief becomes a complete, paused campaign." width="100%">
+  <img src="assets/banner.svg" alt="Your AI team for Google Ads. Build a campaign or expand one you already run." width="100%">
 </p>
 
 <h1 align="center">AdeptAds · Your AI team for Google Ads</h1>
@@ -13,30 +13,33 @@
 </p>
 
 <p align="center">
-  <strong>One brief. A team of AI agents. A complete Google Ads campaign.</strong>
+  <strong>Create and expand Google Ads campaigns from Claude, Codex or Cursor.</strong>
 </p>
 
 <p align="center">
-  Share your website, goal and budget with Claude, Codex or Cursor. AdeptAds coordinates specialized AI agents to research your offer, plan ad groups, write ads and build a campaign in your Google Ads account. New campaigns arrive paused for your review.
+  Share your website, goal and budget, or describe a new service. The plugin runs AdeptAds’ proprietary multi-agent workflows. Specialists research your offer, group keywords by intent, write ads and build the campaign or expansion in your chosen Google Ads account.
 </p>
 
-## See it in action
+In a [recorded Search test](https://www.adeptads.ai/guides/google-ads-campaign-walkthrough?utm_source=github&utm_medium=referral&utm_campaign=agent_skills), one brief became **5 ad groups and 15 ads in about 8 minutes**. We estimate 3–5 hours by hand, before final review.
 
-| 🚀 Launch | 🌱 Grow | 📊 Check |
+<p align="center">
+  <img src="assets/how-it-works.svg" alt="One test brief, 5 ad groups, 15 Search ads in about 8 minutes." width="100%">
+</p>
+
+For a campaign with 5–7 ad groups, that means 15–21 Search ads. The team chooses keywords for each group, writes 3 ads per group and aims for 15 headlines and 4 descriptions per ad. It prepares relevant sitelinks and callouts too.
+
+## Two ways to put the team to work
+
+| What you ask for | What the specialists do | Try the example |
 | --- | --- | --- |
-| **You:** New Search campaign for acme-plumbing.example. Leads, Austin, $40 a day.<br><br>**Agent:** On it. About 10 to 20 minutes.<br><br>**Agent:** Done and paused: 4 ad groups, 38 keywords, 12 ads. Start it? | **You:** Add some keywords. Fifteen at most.<br><br>**Agent:** Added 11. Four more didn't fit your offer, so I left them out. | **You:** How's it going?<br><br>**Agent:** Last 30 days: 412 clicks, $508 spent, 19 conversions, $26.74 each. The latest days look low because conversions arrive late. |
+| Create a Search campaign for a florist | Separate wedding inquiries from same-day bouquet orders. Write an ad for each intent and direct each customer to the right page. | [Edit the florist plan](https://www.adeptads.ai/google-ads-campaign-generator?utm_source=github&utm_medium=referral&utm_campaign=agent_skills#florist) |
+| Expand a bike shop campaign to sell brake pads | Keep repair ads focused on appointments. Add a group for parts purchases with its own keywords, ads and shop page. | [Compare both ad groups](https://www.adeptads.ai/google-ads-campaign-generator?utm_source=github&utm_medium=referral&utm_campaign=agent_skills#bike-shop) |
 
-*Example sessions. Your numbers will be your own.*
+Both examples are editable without account access. In a [recorded Claude test](https://www.adeptads.ai/guides/claude-google-ads?utm_source=github&utm_medium=referral&utm_campaign=agent_skills), AdeptAds built 5 ad groups, 19 keywords and 15 ads from a software company's brief.
 
-## How the agents work together
+**Expanding an existing campaign?** In two [keyword updates](https://www.adeptads.ai/guides/expand-google-ads-campaign?utm_source=github&utm_medium=referral&utm_campaign=agent_skills), adding 3 keywords took 48 seconds and adding 1 took 62 seconds. We estimate 15–30 minutes per update by hand. These timings exclude approvals and final review and cover keywords only.
 
-For a plumbing company in Austin, the website analyst checks which services the business actually offers. The keyword specialist finds searches for those services. The strategist separates urgent repairs from planned installations so the team can write a different ad for each.
-
-Already running campaigns? Ask which ones bring in leads, expand an existing campaign or start a new one. You can also adjust budgets and bidding from chat.
-
-<p align="center">
-  <img src="assets/how-it-works.svg" alt="You ask: website, goal, budget. Agent fills gaps: one brief to agree. AdeptAds builds: 10 to 20 minutes, paused. You say start: ads go live." width="100%">
-</p>
+**After launch**, set up [Autopilot](https://www.adeptads.ai/docs/ai-autopilot?utm_source=github&utm_medium=referral&utm_campaign=agent_skills) in the AdeptAds dashboard on a paid plan. It monitors results and recommends improvements. Budget changes and expansion still need your approval.
 
 > [!IMPORTANT]
 > New campaigns arrive paused. You decide when they go live. Adding ads or keywords to a running campaign can affect delivery immediately.
@@ -81,7 +84,7 @@ claude mcp add --transport http adeptads https://api.adeptads.ai/mcp
 
 Not sure where to start? Try: “Use AdeptAds to list my Google Ads accounts.”
 
-[Build a paused Search campaign with Claude](https://www.adeptads.ai/guides/claude-google-ads?utm_source=github&utm_medium=referral&utm_campaign=claude_guide_en_readme). Copy the account check and sample brief, then see what to review before you turn on the ads.
+[Build a Search campaign with Claude](https://www.adeptads.ai/guides/claude-google-ads?utm_source=github&utm_medium=referral&utm_campaign=claude_guide_en_readme). Copy the account check and sample brief, then see what to review before you turn on the ads.
 
 ## What your agent can do
 

@@ -14,11 +14,12 @@ OPENAI_REVIEW = "templates/openai-review.json"
 OPENAI_DEVELOPER_NAME = "AdeptAds, Inc."
 LOGO = "assets/logo.svg"
 KEYWORDS = [
-    "AI agents",
-    "multi-agent workflows",
     "Google Ads",
-    "PPC automation",
-    "campaign management",
+    "campaign creation",
+    "campaign expansion",
+    "ad groups",
+    "keyword research",
+    "multi-agent workflows",
     "paid search",
 ]
 SCHEMA_BASE = "https://agent-plugins.org/schemas/1.0.0"

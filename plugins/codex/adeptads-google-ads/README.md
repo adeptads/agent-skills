@@ -2,22 +2,24 @@
 
 # AdeptAds Google Ads
 
-**One brief. A team of AI agents. A complete Google Ads campaign.**
+**Create and expand Google Ads campaigns with a team of specialist AI agents.**
 
-Give Codex your website, goal and budget. AdeptAds coordinates specialized AI agents to research your business, write ads and build the campaign in your Google Ads account.
+Give Codex your website, goal and budget or tell it which service you want to add. The AdeptAds plugin runs proprietary multi-agent workflows for campaign creation and expansion in your chosen Google Ads account.
 
-For Search, one agent researches keywords, another groups them by intent, and a copywriter drafts ads for each group. For Demand Gen, the team builds custom audiences. For Performance Max, it groups headlines and images by theme. New campaigns arrive paused for your review. You decide when they go live.
+In one test, the team turned a brief into 5 ad groups and 15 Search ads in about 8 minutes. We estimate 3–5 hours by hand, before final review. For each group, the team researches keywords and writes 3 ads with headlines, descriptions and matching landing pages. It also prepares relevant sitelinks and callouts.
 
-Already running ads? Ask which campaigns drove conversions, then have the team research gaps and expand a Search or Performance Max campaign. You can also pause or resume campaigns and change budgets or bidding. New ads and keywords can go live immediately. New locations wait for your approval in the AdeptAds dashboard.
+To expand a campaign, tell the team what changed. If your bike shop starts selling brake pads, the team can add a product ad group with its own keywords, ads and shop page while keeping repair ads focused on bookings. In one keyword-only update, adding 3 keywords took 48 seconds, compared with an estimated 15–30 minutes by hand. Timing excludes approval and final review.
 
-Connect your Google Ads account to AdeptAds. Autopilot is set up in the AdeptAds dashboard.
+You can also create Demand Gen and Performance Max campaigns, expand Performance Max, inspect results and adjust budgets or bidding. For ongoing optimization, set up Autopilot in the AdeptAds dashboard. It checks results and proposes improvements. Budget changes and expansion need your approval.
+
+Connect your Google Ads account to AdeptAds. New campaigns start paused. New ad groups and keywords in a running campaign can spend immediately. New locations require dashboard approval.
 
 If you lack credits for an action, AdeptAds explains why it is unavailable.
 
 ### Try it
 
-- "Build a Search campaign for my website. Help me choose the audience and budget."
-- "Find useful keywords to add to this campaign. Show me the scope before making changes."
+- "Build a Search campaign from my website. Check the advertiser and ask me to approve the brief before creating anything."
+- "Help me add a service to my Search campaign. Show the new ad group and what stays unchanged. Wait for my approval."
 - "Show my campaign results for the last 30 days and suggest what to do next."
 - "Help me change a campaign's daily budget. Show me the change before applying it."
 

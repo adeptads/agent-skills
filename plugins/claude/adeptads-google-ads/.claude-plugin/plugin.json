@@ -1,7 +1,7 @@
 {
   "name": "adeptads-google-ads",
-  "version": "0.1.15",
-  "description": "Your AI team for Google Ads",
+  "version": "0.1.16",
+  "description": "Create and expand Google Ads campaigns with specialist AI agents. Turn a brief into ad groups, keywords and ads, or add a new service to a campaign you already run.",
   "author": {
     "name": "AdeptAds",
     "email": "contact@adeptads.ai",
@@ -10,13 +10,14 @@
   "repository": "https://github.com/adeptads/agent-skills",
   "license": "MIT",
   "displayName": "AdeptAds Google Ads",
-  "homepage": "https://www.adeptads.ai/",
+  "homepage": "https://www.adeptads.ai/agents",
   "keywords": [
-    "AI agents",
-    "multi-agent workflows",
     "Google Ads",
-    "PPC automation",
-    "campaign management",
+    "campaign creation",
+    "campaign expansion",
+    "ad groups",
+    "keyword research",
+    "multi-agent workflows",
     "paid search"
   ],
   "icon": "./assets/logo.svg",
